@@ -159,7 +159,10 @@ function check(request, ctx, callback) {
         .then(context => M1000_IOPackageJson.getIOPackageJson(context))
         .then(context => M2000_Npm.getNpm(context))
         .then(context => M4000_Repository.getLatestRepo(context))
-        .then(context => M5000_Code.getFilesList(context))
+        .then(async context => {
+            await common.getFilesList(context);
+            return context;
+        })
         .then(context => config.updateConfig(context))
         .then(context => config.logEnvironment(context))
         .then(context => M0000_PackageJson.checkPackageJson(context))
